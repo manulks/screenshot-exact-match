@@ -414,6 +414,28 @@ export type Database = {
           },
         ]
       }
+      sauvegardes: {
+        Row: {
+          app: string
+          donnees: NonNullable<Json>
+          maj: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          app: string
+          donnees?: NonNullable<Json>
+          maj?: string
+          user_id: string
+        }
+        Update: {
+          app?: string
+          donnees?: NonNullable<Json>
+          maj?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean
