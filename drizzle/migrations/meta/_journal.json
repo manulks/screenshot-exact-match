@@ -57,6 +57,13 @@
       "when": 1796553414637,
       "tag": "0007_import_lot_category_icon",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796579493138,
+      "tag": "0008_create_weekly_friend_leagues",
+      "breakpoints": true
     }
   ]
 }

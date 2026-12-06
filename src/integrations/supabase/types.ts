@@ -180,6 +180,101 @@ export type Database = {
           },
         ]
       }
+      ligue_membres: {
+        Row: {
+          appareil: string
+          ligue_code: string
+          pseudo: string
+          rejoint_le: string
+        }
+        ComputedFields: never
+        Insert: {
+          appareil: string
+          ligue_code: string
+          pseudo: string
+          rejoint_le?: string
+        }
+        Update: {
+          appareil?: string
+          ligue_code?: string
+          pseudo?: string
+          rejoint_le?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ligue_membres_ligue_code_fkey"
+            columns: ["ligue_code"]
+            isOneToOne: false
+            referencedRelation: "ligues"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      ligue_points: {
+        Row: {
+          appareil: string
+          ligue_code: string
+          points: number
+          semaine: string
+        }
+        ComputedFields: never
+        Insert: {
+          appareil: string
+          ligue_code: string
+          points?: number
+          semaine: string
+        }
+        Update: {
+          appareil?: string
+          ligue_code?: string
+          points?: number
+          semaine?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ligue_points_ligue_code_appareil_fkey"
+            columns: ["ligue_code", "appareil"]
+            isOneToOne: false
+            referencedRelation: "ligue_membres"
+            referencedColumns: ["ligue_code", "appareil"]
+          },
+        ]
+      }
+      ligue_points_journaliers: {
+        Row: {
+          appareil: string
+          jour: string
+          points: number
+        }
+        ComputedFields: never
+        Insert: {
+          appareil: string
+          jour: string
+          points?: number
+        }
+        Update: {
+          appareil?: string
+          jour?: string
+          points?: number
+        }
+        Relationships: []
+      }
+      ligues: {
+        Row: {
+          code: string
+          cree_le: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          cree_le?: string
+        }
+        Update: {
+          code?: string
+          cree_le?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -417,6 +512,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ajouter_points: {
+        Args: { p_appareil: string; p_points: number }
+        Returns: undefined
+      }
       bump_progress: {
         Args: {
           _answers: number
@@ -433,6 +532,17 @@ export type Database = {
           choice: string
           votes: number
         }[]
+      }
+      classement_ligue: {
+        Args: { p_code: string }
+        Returns: {
+          points: number
+          pseudo: string
+        }[]
+      }
+      creer_ligue: {
+        Args: { p_appareil: string; p_pseudo: string }
+        Returns: string
       }
       cultura_today: { Args: Record<PropertyKey, never>; Returns: string }
       culture_vote_counts: {
@@ -462,6 +572,24 @@ export type Database = {
       }
       import_lot: { Args: { lot: Json; token: string }; Returns: Json }
       is_premium: { Args: { _user_id: string }; Returns: boolean }
+      ligue_nettoyer_points: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      mes_ligues: {
+        Args: { p_appareil: string }
+        Returns: {
+          code: string
+        }[]
+      }
+      quitter_ligue: {
+        Args: { p_appareil: string; p_code: string }
+        Returns: undefined
+      }
+      rejoindre_ligue: {
+        Args: { p_appareil: string; p_code: string; p_pseudo: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
